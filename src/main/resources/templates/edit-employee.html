@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Employee Record</title>
+</head>
+<body>
+<div>
+    <h2>Edit Employee Record</h2>
+</div>
+
+<div>
+    <form action="#"
+          th:action="@{/save-employee}"
+          th:object="${employee}"
+          method="post">
+
+
+        <label for="id">Employee ID</label>
+        <input type="text" id="id" th:field="*{id}" readonly="readonly" />
+
+        <label for="name">Employee Name</label>
+        <input type="text" id="name" th:field="*{name}" />
+
+        <label for="role">Employee Role</label>
+        <input type="text" id="role" th:field="*{role}" />
+
+        <label for="joinDate">Employee JoiningDate</label>
+        <input type="text" id="joinDate" th:field="*{joinDate}">
+
+        <br/>
+        <button type="submit">Update</button>
+    </form>
+</div>
+</body>
+</html>
